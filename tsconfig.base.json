@@ -11,7 +11,6 @@
     "skipLibCheck": true,
     "strict": true,
     "paths": {
-      "@bookmonkey/api": ["./libs/api/src/index.ts"],
       "@bookmonkey/ui": ["./libs/ui/src/index.ts"],
       "@bookmonkey/util": ["./libs/util/src/index.ts"],
       "@bookmonkey/feature-dashboard": ["./libs/feature-dashboard/src/index.ts"],
