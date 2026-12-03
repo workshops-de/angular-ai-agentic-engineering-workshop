@@ -1,7 +1,7 @@
 # ADR 0001: Feature-Based Structure and Nx Mono-Repo
 
 **Status:** Accepted
-**Last Update:** 2026/11/22
+**Last Update:** 2026/12/03
 
 ## Context
 
@@ -48,21 +48,21 @@ The Bookmonkey client grows. A second app (`rating`) already exists and is integ
 
 Every project carries two tags. The lint rule `@nx/enforce-module-boundaries` checks them on each import.
 
-| Tag dimension | Tags                                                            | Meaning                                 |
-| ------------- | --------------------------------------------------------------- | --------------------------------------- |
-| **type**      | `type:app`, `type:feature`, `type:ui`, `type:core`, `type:util` | The layer a project belongs to          |
-| **scope**     | `scope:books`, `scope:dashboard`, `scope:shared`                | The business area that owns the project |
+| Tag dimension | Tags                                                           | Meaning                                 |
+| ------------- | -------------------------------------------------------------- | --------------------------------------- |
+| **type**      | `type:app`, `type:feature`, `type:ui`, `type:api`, `type:util` | The layer a project belongs to          |
+| **scope**     | `scope:books`, `scope:dashboard`, `scope:shared`               | The business area that owns the project |
 
-| Source            | May depend on                                       |
-| ----------------- | --------------------------------------------------- |
-| `type:app`        | `type:feature`, `type:ui`, `type:core`, `type:util` |
-| `type:feature`    | `type:ui`, `type:core`, `type:util`                 |
-| `type:ui`         | `type:util`                                         |
-| `type:core`       | `type:util`                                         |
-| `type:util`       | `type:util`                                         |
-| `scope:books`     | `scope:books`, `scope:shared`                       |
-| `scope:dashboard` | `scope:dashboard`, `scope:shared`                   |
-| `scope:shared`    | `scope:shared`                                      |
+| Source            | May depend on                                      |
+| ----------------- | -------------------------------------------------- |
+| `type:app`        | `type:feature`, `type:ui`, `type:api`, `type:util` |
+| `type:feature`    | `type:ui`, `type:api`, `type:util`                 |
+| `type:ui`         | `type:util`                                        |
+| `type:api`        | `type:util`                                        |
+| `type:util`       | `type:util`                                        |
+| `scope:books`     | `scope:books`, `scope:shared`                      |
+| `scope:dashboard` | `scope:dashboard`, `scope:shared`                  |
+| `scope:shared`    | `scope:shared`                                     |
 
 - Dependencies point downwards only. A feature never imports another feature.
 - A feature uses the shared libraries, but never the code of another business area.

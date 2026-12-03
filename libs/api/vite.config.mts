@@ -6,7 +6,7 @@ import { join } from 'node:path';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
-  cacheDir: '../../node_modules/.vite/libs/core',
+  cacheDir: '../../node_modules/.vite/libs/api',
   resolve: {
     tsconfigPaths: true
   },
@@ -16,7 +16,7 @@ export default defineConfig(() => ({
   //  plugins: [],
   // },
   test: {
-    name: 'core',
+    name: 'api',
     watch: false,
     globals: true,
     passWithNoTests: true,
@@ -29,7 +29,7 @@ export default defineConfig(() => ({
     setupFiles: ['src/test-setup.ts'],
     reporters: ['default'],
     coverage: {
-      reportsDirectory: '../../coverage/libs/core',
+      reportsDirectory: '../../coverage/libs/api',
       provider: 'v8' as const
     }
   }

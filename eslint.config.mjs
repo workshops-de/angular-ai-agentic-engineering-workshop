@@ -27,14 +27,14 @@ export default [
           depConstraints: [
             {
               sourceTag: 'type:app',
-              onlyDependOnLibsWithTags: ['type:feature', 'type:ui', 'type:core', 'type:util']
+              onlyDependOnLibsWithTags: ['type:feature', 'type:ui', 'type:api', 'type:util']
             },
             {
               sourceTag: 'type:feature',
-              onlyDependOnLibsWithTags: ['type:ui', 'type:core', 'type:util']
+              onlyDependOnLibsWithTags: ['type:ui', 'type:api', 'type:util']
             },
             { sourceTag: 'type:ui', onlyDependOnLibsWithTags: ['type:util'] },
-            { sourceTag: 'type:core', onlyDependOnLibsWithTags: ['type:util'] },
+            { sourceTag: 'type:api', onlyDependOnLibsWithTags: ['type:util'] },
             { sourceTag: 'type:util', onlyDependOnLibsWithTags: ['type:util'] },
             { sourceTag: 'scope:shared', onlyDependOnLibsWithTags: ['scope:shared'] },
             { sourceTag: 'scope:books', onlyDependOnLibsWithTags: ['scope:books', 'scope:shared'] },
